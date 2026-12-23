@@ -46,14 +46,11 @@ map.on('draw:created',async e=>{const t=act.tipo,lay=e.layer,p={tipo:t};
  if(t=='manzana'){p.mz=r.mz||null;const ef=estFrente(lay);p.est={f:{str:ef.str,tot:ef.tot,dim:ef.dim}};if(p.mz&&!S.mz.find(x=>x.n==p.mz)){S.mz.push({n:p.mz,t:ef.str,c:ef.tot,inc:true,src:'Estimado por frente'});S.mz.sort((a,b)=>a.n-b.n)}}
  if(t=='sector')fg.getLayers().filter(l=>l.props.tipo=='sector').forEach(l=>fg.removeLayer(l));
  addFeat(lay,p);save();render();if(t=='sector')autoSector();else if(['prohibida','base','disposicion','transferencia','manzana'].includes(t))retrazar()});
-/* Al dibujar el área de estudio: detecta manzanas, arma viajes y calcula la ruta */
-async function autoSector(){const sc=fg.getLayers().filter(l=>l.props.tipo=='sector').pop(),cen=(sc?sc.getBounds():map.getBounds()).getCenter();
- await detectar();if(!S.mz.some(m=>m.auto))return;
- fg.getLayers().filter(l=>['base','disposicion'].includes(l.props.tipo)&&map.distance(l.getLatLng(),cen)>2500).forEach(l=>fg.removeLayer(l));
- const ok=k=>fg.getLayers().some(l=>l.props.tipo==k);
- if(!ok('base')||!ok('disposicion')){S.trips=[{name:'Viaje 1',color:'#14532D',wps:[],route:null}];S.at=0;drawRoute();save();render();
-  return toast('Se detectaron '+S.mz.filter(m=>m.auto).length+' manzanas.\nAhora marque la Base operativa y la Disposición final (＋ Agregar) y el algoritmo trazará la ruta.')}
- await trazar(true,true)}
+/* Detectar manzanas: solo detecta (no calcula la ruta) y avisa al terminar */
+async function detectarAviso(){await detectar();const a=S.mz.filter(m=>m.auto);if(!a.length)return;
+ const v=a.reduce((t,m)=>t+(+m.c||0),0);
+ toast('Detección terminada: '+a.length+' manzanas y '+fmt(v)+' viviendas.\nAhora marque la base operativa y la disposición final, y trace la ruta en la pestaña Ruta.',7000)}
+async function autoSector(){return detectarAviso()}
 map.on('draw:edited',()=>{save();render();retrazar()});map.on('draw:deleted',()=>syncDel());
 map.on('click',e=>{
  if(clickMode){addBlockAt(e.latlng);return}
