@@ -1,0 +1,1 @@
+render();drawRoute();if(!S.detected)detectar(true).then(()=>trazar(true,true));else if(!S.trips.some(t=>t.route)&&feat1('base')&&(feat1('disposicion')||feat1('transferencia'))&&manzs().length)trazar(true,true);

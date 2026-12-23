@@ -1,7 +1,7 @@
 /* Intermediario entre Recolecta y Gemini.
    La clave se lee de la variable de entorno GEMINI_API_KEY de Netlify; si no existe, se usa CLAVE_RESPALDO.
    Este archivo se ejecuta en el servidor: la clave no llega al navegador. No suba este archivo a un repositorio público. */
-const CLAVE_RESPALDO = 'AQ.Ab8RN6LJdgsUcWk1OhGNpQaaiiW1jK_yeSh8oUhK1dpd-upCpA';
+const CLAVE_RESPALDO = '';
 const MODELO = 'gemini-2.5-flash';
 const json = (c, o) => ({ statusCode: c, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
 
