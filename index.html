@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0E4D27"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Recolecta"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="format-detection" content="telephone=no"><meta name="description" content="Recolecta: diseño de microrrutas de recolección de residuos sólidos (manzanas, viviendas, generación y trazado por viajes)."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Recolecta | Microrrutas de recolección</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/panel.css"><link rel="stylesheet" href="css/tools.css"><link rel="stylesheet" href="css/app.css"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet"></head><body>
+<div id="splash" aria-hidden="true"><img class="sl" src="icons/icon.svg" alt="" width="112" height="112"><h1>Recolecta</h1><p>Microrrutas de recolección</p><svg class="sr" viewBox="0 0 200 36"><path d="M6 24C50 24 60 10 100 14S160 28 194 12"/><circle cx="0" cy="0" r="5"/></svg><div class="sb"><i></i></div></div>
+<div id="sbar"></div><aside><div class="brand"><img src="icons/icon.svg" alt="" width="36" height="36"><div><b>Recolecta</b><small>Microrrutas de recolección</small></div></div>
+<button data-t="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Inicio</button><button data-t="mapa"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Mapa y microrruta</button><button data-t="car"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h16M10 5v15"/></svg>Caracterización</button><button data-t="flota"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Flota</button><button data-t="informe"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Informe y exportación</button></aside>
+<main>
+<section class="sec on" id="t-inicio"><div class="pad" id="ini"></div></section><section class="sec" id="t-mapa"><div class="mapcol"><div class="bar">
+<span id="qw"><input id="q" autocomplete="off" placeholder="Buscar municipio, barrio o dirección" aria-label="Buscar lugar"><div id="sug"></div></span><button class="b" id="go" hidden>Buscar</button>
+<span id="aw"><button class="b p" id="addb">＋ Agregar</button><div id="amenu"></div></span><button class="b" id="meas">Medir distancia</button><button class="b" id="zoomA" title="Ir al área marcada"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg>Zoom</button><button class="b ic" id="wide" title="Ocultar el panel y ampliar el mapa" aria-label="Ampliar mapa"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="b p" id="pnl">Panel</button><span id="mres"></span><span id="co"></span></div><div id="mapw"><div id="map"></div><div id="nav" hidden></div></div></div><button id="ptab" class="ptab" title="Ocultar el panel y ampliar el mapa" aria-label="Ocultar o mostrar el panel"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="panel"></div></section>
+<section class="sec" id="t-car"><div class="pad" id="car"></div></section>
+<section class="sec" id="t-flota"><div class="pad" id="flota"></div></section>
+<section class="sec" id="t-informe"><div class="inf" id="inf"></div></section>
+<div id="pdfwait"><div>Generando el PDF…</div></div>
+</main>
+<nav id="tabbar" aria-label="Secciones"><button data-t="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Inicio</button><button data-t="mapa"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Mapa</button><button data-t="car"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h16M10 5v15"/></svg>Datos</button><button data-t="flota"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Flota</button><button data-t="informe"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Informe</button></nav>
+<button id="aiFab" title="Asistente Recolecta"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" stroke-linejoin="round"/></svg></button>
+<div id="ai"><div class="aih"><div class="orb"></div><div><b>Asistente Recolecta</b><small id="aiSub">Responde con los datos de su proyecto</small></div><button id="aiS" hidden>⚙</button><button id="aiX" style="margin-left:auto">×</button></div>
+<div id="ais" hidden style="display:none"><b>Conectar con Gemini</b><p>Pegue su clave de API de Google AI Studio. Se guarda solo en este navegador (localStorage) y se envía únicamente a Google. Si publica la página, restrinja la clave por dominio en Google AI Studio.</p>
+<label>Clave de API<input id="aik" type="password" autocomplete="off" placeholder="AIza…"></label>
+<label>Modelo<select id="aimod"></select></label>
+<div class="grid"><button type="button" class="b" id="ail">Cargar modelos</button><button type="button" class="b p" id="aisv">Guardar y probar</button><button type="button" class="b x" id="aioff">Quitar clave</button></div><small id="aist"></small></div>
+<div class="aim" id="aim"></div><form class="aif" id="aif"><input id="aiq" autocomplete="off" placeholder="Pregunte sobre manzanas, capacidad, rutas…"><button class="b p">Enviar</button></form></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="js/core/utilidades.js"></script>
+<script src="js/ui/dialogos.js"></script>
+<script src="js/services/almacen.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core/estado.js"></script>
+<script src="js/core/calculos.js"></script>
+<script src="js/modulos/mapa/mapa.js"></script>
+<script src="js/modulos/ruta/ruta.js"></script>
+<script src="js/modulos/red/geometria.js"></script>
+<script src="js/modulos/red/grafo.js"></script>
+<script src="js/modulos/ruta/arcos.js"></script>
+<script src="js/modulos/manzanas/estimacion.js"></script>
+<script src="js/modulos/manzanas/deteccion.js"></script>
+<script src="js/modulos/ruta/trazado.js"></script>
+<script src="js/modulos/informe/alertas.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/modulos/panel/panel.js"></script>
+<script src="js/modulos/caracterizacion/caracterizacion.js"></script>
+<script src="js/modulos/flota/flota.js"></script>
+<script src="js/modulos/informe/informe.js"></script>
+<script src="js/modulos/informe/exportar.js"></script>
+<script src="js/modulos/informe/pdf.js"></script>
+<script src="js/ui/eventos.js"></script>
+<script src="js/modulos/asistente/asistente-local.js"></script>
+<script src="js/modulos/asistente/gemini.js"></script>
+<script src="js/modulos/inicio/inicio.js"></script>
+<script src="js/modulos/ruta/simulacion.js"></script>
+<script src="js/main.js"></script><script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><script>(function(){var s=document.getElementById('splash');if(!s)return;var t0=Date.now(),min=matchMedia('(prefers-reduced-motion:reduce)').matches?600:1900,done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){s.remove()},700)}function chk(){var w=Math.max(0,min-(Date.now()-t0));setTimeout(go,w)}if(document.readyState==='complete')chk();else addEventListener('load',chk);setTimeout(go,5000)})()</script></body></html>

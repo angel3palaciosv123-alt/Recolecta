@@ -1,0 +1,11 @@
+/* Recolecta: caché de la aplicación para uso sin conexión (los mapas base requieren internet) */
+const V='recolecta-v1',APP=["./", "index.html", "manifest.webmanifest", "css/app.css", "css/base.css", "css/panel.css", "css/tools.css", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/icon-maskable.svg", "icons/icon.svg", "js/core/calculos.js", "js/config.js", "js/core/estado.js", "js/core/utilidades.js", "js/main.js", "js/modulos/asistente/asistente-local.js", "js/modulos/asistente/gemini.js", "js/modulos/caracterizacion/caracterizacion.js", "js/modulos/flota/flota.js", "js/modulos/informe/alertas.js", "js/modulos/informe/exportar.js", "js/modulos/informe/informe.js", "js/modulos/informe/pdf.js", "js/modulos/inicio/inicio.js", "js/modulos/manzanas/deteccion.js", "js/modulos/manzanas/estimacion.js", "js/modulos/mapa/mapa.js", "js/modulos/panel/panel.js", "js/modulos/red/geometria.js", "js/modulos/red/grafo.js", "js/modulos/ruta/arcos.js", "js/modulos/ruta/ruta.js", "js/modulos/ruta/simulacion.js", "js/modulos/ruta/trazado.js", "js/services/almacen.js", "js/ui/dialogos.js", "js/ui/eventos.js", "js/ui/render.js"];
+const CDN=/^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(APP)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+ if(u.origin===location.origin){
+  /* aplicación: primero la red (para recibir actualizaciones) y, sin conexión, la copia guardada */
+  e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):undefined))));return}
+ if(CDN.test(r.url)){e.respondWith(caches.open(V).then(c=>c.match(r).then(m=>{const f=fetch(r).then(x=>{if(x.ok||x.type==='opaque')c.put(r,x.clone());return x}).catch(()=>m);return m||f})))}
+});
