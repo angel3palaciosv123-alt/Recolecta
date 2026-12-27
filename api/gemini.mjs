@@ -1,5 +1,5 @@
 // Vercel Serverless Function: Gemini proxy seguro para Recolecta.
-const MODEL_DEFAULT = 'gemini-2.5-flash';
+const MODEL_DEFAULT = 'gemini-3.5-flash-lite';
 const MAX_BODY_BYTES = 400_000;
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 12;
